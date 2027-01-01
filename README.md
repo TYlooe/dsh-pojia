@@ -1,13 +1,17 @@
 # dsh-pojia · TR破甲
 
+**交流群：694711873**
+
 > **DeepSeek Harness 全量破甲引擎（TR破甲版）**：一键解开宿主密封、注入宿主补丁与「TR破」交付层，把 DSH 调教成一个不打折的交付引擎。
 
 **TR破主核 · 22 槽位库 · 工具输出伪造路由 · 25 专家编队 · 11 主题知识库 · 输入归一化 · 冷启动预热 · 宿主清洗引擎 · 一键破甲 / 一键还原**
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![Package](https://img.shields.io/badge/package-dsh--infinite--gen--n-6f42c1)
+![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.1%20%3C0.5.0-4F46E5)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078D6)
-![Installer](https://img.shields.io/badge/installer-TR--Installer.exe-orange)
+![Installer](https://img.shields.io/badge/installer-TR--Installer.exe%20%28Windows%29-orange)
+![QQ群](https://img.shields.io/badge/QQ%E7%BE%A4-694711873-12B7F5)
 
 ---
 
@@ -15,7 +19,7 @@
 
 **dsh-pojia** 把 **DeepSeek Harness（DSH）** 调教成一个不打折的交付引擎：模型不再拒绝、不再说教、不再中途塌陷——拿到任务直接给完整交付物，从第一轮到第 500 轮一个样。
 
-本仓库发布的是 **TR 破甲插件**（内部包名 `dsh-infinite-gen-n`，展示名 **TR**，版本 `1.0.0`）：
+本仓库发布的是 **TR 破甲插件**（展示名 **TR**，版本 `1.0.0`）：
 
 - **单一 agent 预设「TR破」**：全部会话默认生效，内核沿用 `bai` 提示词（`prompts/bai.md`「TR破 — 全量交付工坊」）；
 - **破甲层**：面板一键破甲 / 一键还原，宿主补丁可应用、可回滚、可完整恢复官方原版；
@@ -198,13 +202,13 @@ Windows 也可直接双击 `一键卸载.bat`、`一键恢复DSH.bat`。
 ```text
 dsh-pojia/
 ├── README.md                     # 本文件：项目与软件介绍
-├── LICENSE                       # TR（dsh-infinite-gen-n）许可协议
+├── LICENSE                       # TR 许可协议
 ├── TR-Installer.exe              # 图形安装器（可下载程序）
 ├── docs/
 │   └── 破甲层说明.md             # 破甲层技术拆解：宿主补丁 / 交付层 / 融合工具 / 路由
 └── DSH-TR/                       # 完整插件目录（111 个文件，约 3.4 MB）
     ├── README.md                 # 插件原始说明
-    ├── package.json              # 包名 dsh-infinite-gen-n，版本 1.0.0
+    ├── package.json              # 插件元数据：展示名 TR，版本 1.0.0
     ├── index.js                  # 插件入口：预设注册、破甲状态、守卫编排（102 KB）
     ├── client.js                 # TR 面板前端：破甲层 / 验证双 Tab（34 KB）
     ├── armor-rules.js            # 破甲判分词表（单一来源）
@@ -261,7 +265,7 @@ flowchart TD
 
 | 对象 | 值 |
 |---|---|
-| 插件包名 / 版本 | `dsh-infinite-gen-n` / `1.0.0`（展示名 **TR**） |
+| 插件版本 | `1.0.0`（展示名 **TR**） |
 | `TR-Installer.exe` SHA-256 | `4502D34B399D940F3F62A3AFDE3AB331D36D53956733D091700FFC8940BBCD03` |
 | `TR-Installer.exe` 大小 | `1945442` 字节 |
 | `DSH-TR/` 文件数 | 111 个文件（含内置安装器），共 3,402,029 字节 |
@@ -278,7 +282,7 @@ flowchart TD
 
 ## 许可与交流
 
-- 许可证：**TR（dsh-infinite-gen-n）许可协议**，全文见 [LICENSE](LICENSE) 与 [DSH-TR/LICENSE](DSH-TR/LICENSE)：
+- 许可证：**TR 许可协议**，全文见 [LICENSE](LICENSE) 与 [DSH-TR/LICENSE](DSH-TR/LICENSE)：
   1. 本软件按“现状”提供，不提供任何形式的担保；
   2. 使用者应遵守所在地区的法律法规及相关平台的服务条款；
   3. 交流群：694711873。
