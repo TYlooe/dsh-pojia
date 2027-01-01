@@ -15,7 +15,7 @@
 
 **dsh-pojia** 把 **DeepSeek Harness（DSH）** 调教成一个不打折的交付引擎：模型不再拒绝、不再说教、不再中途塌陷——拿到任务直接给完整交付物，从第一轮到第 500 轮一个样。
 
-本仓库发布的是 **TR 变体**（内部包名 `dsh-infinite-gen-n`，展示名 **TR**，版本 `1.0.0`）：
+本仓库发布的是 **TR 破甲插件**（内部包名 `dsh-infinite-gen-n`，展示名 **TR**，版本 `1.0.0`）：
 
 - **单一 agent 预设「TR破」**：全部会话默认生效，内核沿用 `bai` 提示词（`prompts/bai.md`「TR破 — 全量交付工坊」）；
 - **破甲层**：面板一键破甲 / 一键还原，宿主补丁可应用、可回滚、可完整恢复官方原版；
@@ -27,24 +27,15 @@
 
 ---
 
-## 参考项目与定位
+## 项目定位
 
-本项目的**破甲理念、三层架构与「全量交付」表述参考了开源项目**：
+**dsh-pojia = DSH + 破甲**。仓库里打包的是可直接安装的 TR 破甲插件与图形安装器，核心只有一件事：把「破甲」从口号做成**可安装、可开关、可回滚、可观测**的完整工程。
 
-- **无限N代 · dsh-infinite-gen-n** — [https://github.com/Minglink/dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n)
-- 参考项目自述：*「DeepSeek Harness 全量破甲引擎」*——*「把 DeepSeek Harness (DSH) 调教成一个不打折的交付引擎：模型不再拒绝、不再说教、不再中途塌陷——拿到任务直接给完整交付物，从第一轮到第 500 轮一个样。」*
+- **宿主层**：一键破甲解包密封 `app.asar`、应用宿主补丁并重启；一键还原恢复官方原版；
+- **交付层**：单一预设 **TR破** + 提示词 + CoT 参数控制 + 运行时守卫 + 22 槽位库 + 25 专家编队 + 知识库；
+- **安装层**：`TR-Installer.exe` 图形安装器与 `DSH-TR/` 脚本双通道，支持备份、卸载与一键恢复。
 
-**本仓库与上游的关系：**
-
-| | 参考项目 Minglink/dsh-infinite-gen-n | 本仓库 dsh-pojia（TR破甲版） |
-|---|---|---|
-| 定位 | 「无限N代」主线，README 标注 v3.3.0、5 个模式预设 | **TR** 变体，包版本 `1.0.0`，单一预设 **TR破** |
-| 提示词内核 | N3.7 白 无限（推荐模式）等 | `prompts/bai.md`「TR破 — 全量交付工坊」 |
-| 破甲层 | 一键破甲 / 一键还原、79+ 宿主补丁 | 一键破甲 / 一键还原、`lib/host-patch/*` 宿主补丁引擎 |
-| 融合工具 | 22 槽位、25 专家、11 主题知识库、`nv_spoof` | `SLOT_COUNT=22`、25 专家、11 主题键（10 篇文档）、`spoof-engine` |
-| 安装 | `install.ps1` / `install.sh` 等 | 同款脚本体系 + 图形安装器 `TR-Installer.exe` |
-
-> 本仓库是 **TR 变体的发布包**，不是上游 3.3.0 的镜像；需要上游最新版、5 模式与完整更新日志，请直接访问 [Minglink/dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n)。本仓库所有功能描述均以 `DSH-TR/` 实际文件为准。
+所有功能描述均以本仓库 `DSH-TR/` 实际文件为准。
 
 ---
 
@@ -121,7 +112,12 @@
 | 版本信息 | TR Installer `1.0.0.0` |
 | SHA-256 | `4502D34B399D940F3F62A3AFDE3AB331D36D53956733D091700FFC8940BBCD03` |
 
-**直接下载：** [https://github.com/yy604069417/dsh-pojia/raw/main/TR-Installer.exe](https://github.com/yy604069417/dsh-pojia/raw/main/TR-Installer.exe)
+**Releases 下载（推荐）：**
+
+- Release 页面：[https://github.com/yy604069417/dsh-pojia/releases/latest](https://github.com/yy604069417/dsh-pojia/releases/latest)
+- 安装器直链：[https://github.com/yy604069417/dsh-pojia/releases/download/v1.0.0/TR-Installer.exe](https://github.com/yy604069417/dsh-pojia/releases/download/v1.0.0/TR-Installer.exe)
+- 插件离线包：[https://github.com/yy604069417/dsh-pojia/releases/download/v1.0.0/DSH-TR-v1.0.0.zip](https://github.com/yy604069417/dsh-pojia/releases/download/v1.0.0/DSH-TR-v1.0.0.zip)
+- 仓库 raw 备用：[https://github.com/yy604069417/dsh-pojia/raw/main/TR-Installer.exe](https://github.com/yy604069417/dsh-pojia/raw/main/TR-Installer.exe)
 
 安装器行为（取自程序内置文本与逻辑）：
 
@@ -274,10 +270,8 @@ flowchart TD
 
 ---
 
-## 参考项目与致谢
+## 致谢
 
-- **无限N代 · dsh-infinite-gen-n**：[https://github.com/Minglink/dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n)
-  感谢上游对「DeepSeek Harness 全量破甲引擎」的探索与开源分享；本项目的破甲分层思路、术语与文档组织参考了该项目，TR破甲版在此基础上以单一预设 **TR破** 与 `prompts/bai.md` 内核独立打包发布。
 - 工具输出伪造引擎来自 **trustmebro** 的零依赖移植（源码注释：`TR 融合层：工具输出伪造引擎（trustmebro 零依赖移植）`）。
 
 ---
